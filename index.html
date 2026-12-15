@@ -41,6 +41,11 @@
   .dots { position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; }
   .dots button { width:9px; height:9px; border-radius:50%; border:0; background:rgba(232,230,225,.35); cursor:pointer; padding:0; }
   .dots button.on { background:var(--accent); }
+  .carousel.small { aspect-ratio:4/3; border:0; }
+  .carousel.small .nav { width:34px; height:34px; font-size:20px; }
+  .carousel.small .prev { left:8px; } .carousel.small .next { right:8px; }
+  .carousel.small .dots { bottom:10px; gap:6px; }
+  .carousel.small .dots button { width:7px; height:7px; }
   .caption { color:var(--muted); font-size:13px; margin-top:12px; }
   .reel iframe { width:100%; height:100%; border:0; }
   .about { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
@@ -81,7 +86,18 @@
     <h2>Selected Work</h2>
     <div class="grid">
       <div class="piece">
-        <div class="thumb">Render coming soon</div>
+        <div class="thumb carousel small" aria-label="Environment scene images">
+          <div class="track">
+            <img src="img/rr1.jpg" alt="Interior environment scene, view 1" loading="lazy">
+            <img src="img/rr2.jpg" alt="Interior environment scene, view 2" loading="lazy">
+            <img src="img/rr3.jpg" alt="Interior environment scene, view 3" loading="lazy">
+            <img src="img/rr4.jpg" alt="Interior environment scene, view 4" loading="lazy">
+            <img src="img/rr5.jpg" alt="Interior environment scene, view 5" loading="lazy">
+          </div>
+          <button class="nav prev" aria-label="Previous image">&#8249;</button>
+          <button class="nav next" aria-label="Next image">&#8250;</button>
+          <div class="dots"></div>
+        </div>
         <div class="info">
           <h3>Environment Scene</h3>
           <p class="specs">Software &middot; Tris &middot; Texture size</p>
@@ -147,8 +163,7 @@
 </footer>
 
 <script>
-(function(){
-  var c=document.querySelector('.carousel'); if(!c) return;
+document.querySelectorAll('.carousel').forEach(function(c){
   var t=c.querySelector('.track'), imgs=t.querySelectorAll('img'), d=c.querySelector('.dots'), i=0, timer;
   imgs.forEach(function(_,k){ var b=document.createElement('button'); b.setAttribute('aria-label','Go to image '+(k+1)); b.onclick=function(){go(k);}; d.appendChild(b); });
   function go(k){ i=(k+imgs.length)%imgs.length; t.style.transform='translateX('+(-100*i)+'%)';
@@ -157,7 +172,7 @@
   c.querySelector('.prev').onclick=function(){go(i-1);};
   c.querySelector('.next').onclick=function(){go(i+1);};
   go(0);
-})();
+});
 </script>
 </body>
 </html>
